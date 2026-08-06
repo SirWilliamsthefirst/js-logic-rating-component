@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Rating Component</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="page">
+
+    <!-- ============ Rating State (shown first) ============ -->
+    <section class="card" id="ratingCard" aria-label="Rate your experience">
+      <div class="card__icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L14.9 8.6L22 9.3L16.7 14L18.2 21L12 17.4L5.8 21L7.3 14L2 9.3L9.1 8.6L12 2Z" fill="#FFF" />
+        </svg>
+      </div>
+
+      <h1 class="card__title">How did we do?</h1>
+      <p class="card__description">
+        Please let us know how we did with your support request.
+        All feedback is appreciated to help us improve our offering!
+      </p>
+
+      <div class="ratings" id="ratingOptions" role="radiogroup" aria-label="Rating from 1 to 5">
+        <button type="button" class="rating-btn" data-rating="1" aria-pressed="false">1</button>
+        <button type="button" class="rating-btn" data-rating="2" aria-pressed="false">2</button>
+        <button type="button" class="rating-btn" data-rating="3" aria-pressed="false">3</button>
+        <button type="button" class="rating-btn" data-rating="4" aria-pressed="false">4</button>
+        <button type="button" class="rating-btn" data-rating="5" aria-pressed="false">5</button>
+      </div>
+
+      <p class="error-message" id="errorMessage" role="alert" hidden>
+        Please select a rating before submitting.
+      </p>
+
+      <button type="button" class="submit-btn" id="submitBtn">Submit</button>
+    </section>
+
+    <!-- ============ Thank You State (shown after submit) ============ -->
+    <section class="card card--thankyou" id="thankYouCard" aria-label="Thank you for your rating" hidden>
+      <img class="thankyou__image" src="resources/illustration-thank-you.svg" alt="" aria-hidden="true">
+
+      <p class="thankyou__pill" id="selectedRatingPill">You selected 0 out of 5</p>
+
+      <h1 class="card__title">Thank you!</h1>
+      <p class="card__description">
+        We appreciate you taking the time to give a rating.
+        If you ever need more support, don't hesitate to get in touch!
+      </p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
